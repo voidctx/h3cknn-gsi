@@ -10,6 +10,7 @@ MANIFEST_URL="${1:-https://github.com/LineageOS/android.git}"
 MANIFEST_BRANCH="${2:-lineage-21.0}"
 TREBLE_BRANCH="${3:-android-14.0}"
 WORK_DIR="${4:-$(pwd)/source_tree}"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 # The value is inserted into an XML manifest. Keep the workflow input to a
 # branch/tag/ref rather than allowing malformed XML or shell-hostile text.
@@ -32,7 +33,6 @@ repo init -u "$MANIFEST_URL" -b "$MANIFEST_BRANCH" --depth=1 --git-lfs 2>/dev/nu
 
 echo "==> [SOURCE-SYNC] Injecting Treble local manifests..."
 mkdir -p .repo/local_manifests
-SCRIPT_DIR="$(dirname "$(realpath "$0")")"
 cp "$SCRIPT_DIR/manifests/treble_manifest.xml" .repo/local_manifests/
 
 # Update revision if branch parameter is specified

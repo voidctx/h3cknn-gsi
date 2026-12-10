@@ -36,6 +36,9 @@ jobs:
       - name: "Treble source variant matrix"
         run: bash scripts/test_source_variants.sh
 
+      - name: "Source sync manifest injection"
+        run: bash scripts/test_source_sync_manifest.sh
+
       - name: "Direct GSI property fast path"
         run: |
           sudo apt-get update -qq
